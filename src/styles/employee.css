@@ -1,0 +1,114 @@
+.dark-mode .content-area{
+  color: rgb(0, 0, 0)
+}
+
+.dark-mode h1{
+  color:rgb(255, 255, 255)
+}
+
+.employee-container {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.employee-list {
+  flex: 2;
+}
+
+.employee-preview {
+  flex: 1;
+  border: 1px solid #dcdcdc;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.employee-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: white;
+  transition: 0.3s;
+}
+
+.employee-card:hover {
+  transform: translateY(-3px);
+}
+
+.top-bar {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.top-bar input,
+.top-bar select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.top-bar button {
+  padding: 10px 15px;
+  border: none;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.stats-container {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: white;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.status.active {
+  color: green;
+}
+
+.status.inactive {
+  color: red;
+}
+
+.placeholder-section {
+  margin-top: 20px;
+  border: 1px dashed #aaa;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+@media (max-width: 768px) {
+
+  .employee-container {
+    flex-direction: column;
+  }
+
+  .top-bar {
+    flex-direction: column;
+  }
+
+  .stats-container {
+    flex-direction: column;
+  }
+
+}
