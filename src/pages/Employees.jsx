@@ -1,79 +1,147 @@
-import { useState } from "react";
-
-import employeesData from "../data/employees.js"
-import EmployeeCard from "../components/layout/employee/EmployeeCard.jsx";
-import SearchBar from "../components/layout/employee/SearchBar.jsx";
-import FilterDropdown from "../components/layout/employee/FilterDropdown.jsx";
-import EmployeePreview from "../components/layout/employee/EmployeePreview.jsx";
-import DashboardStats from "../components/layout/employee/DashboardStats.jsx";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 function Employees() {
 
-  const [searchTerm, setSearchTerm] = useState("");
+  const [employees, setEmployees] = useState([]);
+  const [filteredEmployees, setFilteredEmployees] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("");
-  const [selectedEmployee, setSelectedEmployee] = useState(null);
 
-  const filteredEmployees = employeesData.filter((employee) => {
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
 
-    const matchesSearch =
-      employee.name
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
+  const fetchEmployees = async () => {
 
-    const matchesDepartment =
-      department === "" ||
-      employee.department === department;
+    try {
 
-    return matchesSearch && matchesDepartment;
+      const response = await axios.get(
+        "http://localhost:8000/api/v1/employees"
+      );
 
-  });
+      setEmployees(response.data.employees);
+      setFilteredEmployees(response.data.employees);
+
+      setLoading(false);
+
+    } catch (err) {
+
+      setError("Failed to fetch employees");
+      setLoading(false);
+
+    }
+
+  };
+
+  useEffect(() => {
+
+    let filtered = employees;
+
+    if (search) {
+
+      filtered = filtered.filter((employee) =>
+        `${employee.first_name} ${employee.last_name}`
+          .toLowerCase()
+          .includes(search.toLowerCase())
+      );
+
+    }
+
+    if (department) {
+
+      filtered = filtered.filter(
+        (employee) => employee.department === department
+      );
+
+    }
+
+    setFilteredEmployees(filtered);
+
+  }, [search, department, employees]);
+
+  if (loading) {
+    return <h1>Loading...</h1>;
+  }
+
+  if (error) {
+    return <h1>{error}</h1>;
+  }
 
   return (
 
-    <div>
-        
-      <h1>Employees Dashboard</h1>
+    <div style={{ padding: "20px" }}>
 
-      <DashboardStats />
+      <h1>Employee Dashboard</h1>
 
-      <div className="top-bar">
+      <input
+        type="text"
+        placeholder="Search employee"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        style={{
+          padding: "10px",
+          marginRight: "10px",
+          marginBottom: "20px",
+        }}
+      />
 
-        <SearchBar
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-        />
+      <select
+        value={department}
+        onChange={(e) => setDepartment(e.target.value)}
+        style={{
+          padding: "10px",
+          marginBottom: "20px",
+        }}
+      >
 
-        <FilterDropdown
-          department={department}
-          setDepartment={setDepartment}
-        />
+        <option value="">All Departments</option>
 
-      </div>
+        <option value="Engineering">Engineering</option>
 
-      <div className="employee-container">
+        <option value="Human Resources">Human Resources</option>
 
-        <div className="employee-list">
+        <option value="Finance">Finance</option>
 
-          {filteredEmployees.map((employee) => (
+        <option value="Marketing">Marketing</option>
 
-            <div
-              key={employee.id}
-              onClick={() =>
-                setSelectedEmployee(employee)
-              }
-            >
+        <option value="Design">Design</option>
 
-              <EmployeeCard employee={employee} />
+        <option value="Sales">Sales</option>
 
-            </div>
+      </select>
 
-          ))}
+      {filteredEmployees.map((employee) => (
+
+        <div
+          key={employee.id}
+          style={{
+            border: "1px solid gray",
+            padding: "10px",
+            marginBottom: "10px",
+            borderRadius: "10px",
+          }}
+        >
+
+          <h2>
+            {employee.first_name} {employee.last_name}
+          </h2>
+
+          <p>{employee.email}</p>
+
+          <p>{employee.department}</p>
+
+          <p>{employee.designation}</p>
+
+          <p>{employee.status}</p>
 
         </div>
 
-        <EmployeePreview employee={selectedEmployee} />
-
-      </div>
+      ))}
 
     </div>
 
